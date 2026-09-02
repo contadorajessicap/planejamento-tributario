@@ -769,8 +769,10 @@ function irrf(base) {
   if (base <= 4664.68) return Math.max(0, base * 0.225  - 675.49);
   return Math.max(0, base * 0.275 - 908.73);
 }
-/* ─── INSS empregado (tabela progressiva 2026 estimada) ─────────────────────── */
+/* ─── INSS empregado (tabela progressiva 2026 oficial) ──────────────────────── */
+/* Teto do salário de contribuição: R$ 8.475,55 → desconto máximo: R$ 988,09   */
 function inssEmpregado(bruto) {
+  const base = Math.min(bruto, 8475.55); // teto do salário de contribuição
   const faixas = [
     { ate: 1621.00, al: 0.075 },
     { ate: 2902.84, al: 0.09  },
@@ -779,10 +781,10 @@ function inssEmpregado(bruto) {
   ];
   let inss = 0, prev = 0;
   for (const f of faixas) {
-    if (bruto <= prev) break;
-    inss += (Math.min(bruto, f.ate) - prev) * f.al;
+    if (base <= prev) break;
+    inss += (Math.min(base, f.ate) - prev) * f.al;
     prev = f.ate;
-    if (bruto <= f.ate) break;
+    if (base <= f.ate) break;
   }
   return inss;
 }
