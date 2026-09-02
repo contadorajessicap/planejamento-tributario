@@ -288,6 +288,19 @@ input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
 .notes-list li{font-size:.8125rem;color:var(--text-muted);padding-left:1rem;position:relative;}
 .notes-list li::before{content:"·";position:absolute;left:0;color:var(--caramel);}
 .notes-disc{margin-top:1rem;font-size:.775rem;color:var(--text-faint);font-style:italic;line-height:1.6;}
+
+/* ─── Mode toggle ─────────────────────────────────────────────────────────── */
+.mode-wrap{display:flex;justify-content:center;margin-bottom:1.5rem;}
+.mode-toggle{display:inline-flex;background:var(--border-soft);border-radius:999px;padding:3px;gap:2px;}
+.mode-btn{padding:.45rem 1.4rem;border-radius:999px;border:none;background:transparent;cursor:pointer;font-family:inherit;font-size:.85rem;font-weight:500;color:var(--text-muted);transition:all .18s;}
+.mode-btn.active{background:var(--choc);color:#fff;box-shadow:0 2px 6px rgba(107,50,24,.35);}
+.mode-btn:not(.active):hover{background:var(--caramel-light);color:var(--text);}
+.clt-only{display:none!important;}
+.aut-only{display:block;}
+body.clt-mode .clt-only{display:block!important;}
+body.clt-mode .aut-only{display:none!important;}
+.clt-liq-row .sc-row-lbl{font-weight:600;color:var(--salvia-text);}
+.clt-liq-row .sc-row-val{font-weight:700;color:var(--salvia-text);}
 </style>
 
 <!-- ── Header ──────────────────────────────────────────────────────────────── -->
@@ -316,6 +329,14 @@ input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
 
 <!-- ── Page ────────────────────────────────────────────────────────────────── -->
 <div class="page">
+
+  <!-- ── Mode toggle ───────────────────────────────────────────────────────── -->
+  <div class="mode-wrap">
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="btn-aut" onclick="setMode('aut')">Autônomo / PF</button>
+      <button class="mode-btn" id="btn-clt" onclick="setMode('clt')">CLT → PJ</button>
+    </div>
+  </div>
 
   <!-- ── Activity selector ─────────────────────────────────────────────────── -->
   <div class="section-label">Atividade do cliente</div>
@@ -352,7 +373,7 @@ input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
     <div class="inputs-title">Simule o cenário</div>
     <div class="inputs-grid">
       <div class="input-group">
-        <label for="fat">Faturamento mensal</label>
+        <label for="fat" id="fat-label">Faturamento mensal</label>
         <div class="input-wrap">
           <span class="input-pfx">R$</span>
           <input type="text" id="fat" inputmode="numeric" value="10.000">
@@ -362,11 +383,11 @@ input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
           <div class="slider-labels"><span>R$ 1.000</span><span>R$ 50.000</span></div>
         </div>
       </div>
-      <div class="input-group">
+      <div class="input-group aut-only" id="desp-wrap">
         <label for="desp">Despesas dedutíveis</label>
         <div class="input-wrap">
           <span class="input-pfx">R$</span>
-          <input type="text" id="desp" inputmode="numeric" value="3.000">
+          <input type="text" id="desp" inputmode="numeric" value="0">
         </div>
         <div class="input-hint">Inclua INSS, ISS e demais despesas profissionais</div>
       </div>
@@ -374,7 +395,7 @@ input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
   </div>
 
   <!-- ── Accordion ──────────────────────────────────────────────────────────── -->
-  <div class="despesas-acc no-print section-gap" style="margin-top:-1.25rem">
+  <div class="despesas-acc no-print section-gap aut-only" style="margin-top:-1.25rem">
     <button class="acc-trigger" id="acc-btn" aria-expanded="false" onclick="toggleAcc()">
       <span class="acc-trigger-lbl">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
@@ -404,24 +425,32 @@ input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
   <div class="section-label">Comparativo de cenários</div>
   <div class="scenarios-grid section-gap">
 
-    <!-- PF Carnê-Leão -->
+    <!-- PF Carnê-Leão / CLT -->
     <div class="sc-card sc-card--pf">
       <div class="sc-header">
-        <div class="sc-eyebrow">Pessoa Física</div>
-        <div class="sc-title">Carnê-Leão</div>
-        <div class="sc-sub">IRPF mensal — autônomo(a)</div>
+        <div class="sc-eyebrow" id="pf-eyebrow">Pessoa Física</div>
+        <div class="sc-title" id="pf-title">Carnê-Leão</div>
+        <div class="sc-sub" id="pf-sub">IRPF mensal — autônomo(a)</div>
       </div>
       <div class="sc-body">
-        <div class="sc-row sc-row--dim"><span class="sc-row-lbl">Faturamento</span><span class="sc-row-val" id="pf-fat">–</span></div>
-        <div class="sc-row sc-row--dim"><span class="sc-row-lbl">(–) Despesas dedutíveis</span><span class="sc-row-val" id="pf-desp">–</span></div>
-        <div class="sc-row sc-row--dim"><span class="sc-row-lbl">= Base IRRF</span><span class="sc-row-val" id="pf-base">–</span></div>
+        <!-- Autônomo rows -->
+        <div class="sc-row sc-row--dim aut-only"><span class="sc-row-lbl">Faturamento</span><span class="sc-row-val" id="pf-fat">–</span></div>
+        <div class="sc-row sc-row--dim aut-only"><span class="sc-row-lbl">(–) Despesas dedutíveis</span><span class="sc-row-val" id="pf-desp">–</span></div>
+        <div class="sc-row sc-row--dim aut-only"><span class="sc-row-lbl">= Base IRRF</span><span class="sc-row-val" id="pf-base">–</span></div>
+        <hr class="sc-divider aut-only">
+        <div class="sc-row sc-row--cost aut-only"><span class="sc-row-lbl">INSS (20% sal. mín.)</span><span class="sc-row-val" id="pf-inss">R$ 324,20</span></div>
+        <div class="sc-row sc-row--cost aut-only"><span class="sc-row-lbl">ISS (≈ R$ 1.000/ano)</span><span class="sc-row-val">R$ 83,33</span></div>
+        <div class="sc-row sc-row--cost aut-only"><span class="sc-row-lbl">IRRF — carnê-leão</span><span class="sc-row-val" id="pf-irrf">–</span></div>
+        <div class="sc-row sc-row--cost aut-only"><span class="sc-row-lbl">Honorário contábil</span><span class="sc-row-val">R$ 180,00</span></div>
+        <!-- CLT rows -->
+        <div class="sc-row sc-row--dim clt-only"><span class="sc-row-lbl">Salário bruto CLT</span><span class="sc-row-val" id="clt-bruto">–</span></div>
+        <div class="sc-row sc-row--dim clt-only"><span class="sc-row-lbl">(–) INSS empregado</span><span class="sc-row-val" id="clt-inss">–</span></div>
+        <div class="sc-row sc-row--dim clt-only"><span class="sc-row-lbl">(–) IRRF retido</span><span class="sc-row-val" id="clt-irrf-val">–</span></div>
+        <hr class="sc-divider clt-only">
+        <div class="sc-row sc-row--cost clt-only"><span class="sc-row-lbl">Total descontos</span><span class="sc-row-val" id="clt-desc">–</span></div>
+        <div class="sc-row sc-row--dim clt-only clt-liq-row" style="margin-top:.4rem"><span class="sc-row-lbl">= Líquido CLT</span><span class="sc-row-val" id="clt-liq">–</span></div>
         <hr class="sc-divider">
-        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">INSS (20% sal. mín.)</span><span class="sc-row-val" id="pf-inss">R$ 324,20</span></div>
-        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">ISS (≈ R$ 1.000/ano)</span><span class="sc-row-val">R$ 83,33</span></div>
-        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">IRRF — carnê-leão</span><span class="sc-row-val" id="pf-irrf">–</span></div>
-        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">Honorário contábil</span><span class="sc-row-val">R$ 180,00</span></div>
-        <hr class="sc-divider">
-        <div class="sc-total"><span class="sc-total-lbl">Total mensal</span><span class="sc-total-val" id="pf-total">–</span></div>
+        <div class="sc-total"><span class="sc-total-lbl" id="pf-total-lbl">Total mensal</span><span class="sc-total-val" id="pf-total">–</span></div>
       </div>
     </div>
 
@@ -518,7 +547,7 @@ input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
         <div class="hero-metric">
           <div class="hero-metric-lbl">Economia por mês</div>
           <div class="hero-metric-val" id="h-mo">R$ 0,00</div>
-          <div class="hero-metric-per">PF vs. ME Simples Nacional</div>
+          <div class="hero-metric-per" id="hero-metric-per-pf">PF vs. ME Simples Nacional</div>
         </div>
         <div class="hero-metric">
           <div class="hero-metric-lbl">Economia por ano</div>
@@ -539,11 +568,11 @@ input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
     <div class="proj-wrap">
       <table class="proj-tbl">
         <thead>
-          <tr><th>Cenário</th><th>Custo mensal</th><th>Custo anual</th><th>Diferença vs. PF</th></tr>
+          <tr><th>Cenário</th><th>Custo mensal</th><th>Custo anual</th><th id="pt-diff-hdr">Diferença vs. PF</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td class="lbl">Pessoa Física <small>Carnê-leão</small></td>
+            <td class="lbl" id="pt-pf-lbl">Pessoa Física <small>Carnê-leão</small></td>
             <td id="pt-pf-mo">–</td>
             <td id="pt-pf-yr">–</td>
             <td>Referência</td>
@@ -580,6 +609,7 @@ input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
       <li>Honorário contábil: R$ 180/mês (PF) · R$ 347/mês (ME Simples)</li>
       <li>ISS estimado em R$ 1.000/ano (R$ 83,33/mês) — varia conforme alíquota municipal</li>
       <li>Lista de atividades MEI baseada na Resolução CGSIM/2026</li>
+      <li><strong>Modo CLT → PJ:</strong> INSS empregado calculado pela tabela progressiva 2026 (estimada, sujeita à portaria oficial). O comparativo mostra apenas a carga tributária — na CLT incidem ainda FGTS (8%), 13º salário e férias proporcionais, que devem ser considerados na análise completa</li>
     </ul>
     <p class="notes-disc">Este planejamento é uma estimativa para fins analíticos e não substitui a análise individualizada da contadora. Os valores reais podem variar conforme a legislação, o faturamento efetivo e as despesas realizadas. Elaborado em agosto/2026.</p>
   </div>
@@ -719,6 +749,7 @@ const INSS_PF = C.salMin * C.inssAut; // 324.20
 let selectedActivity = null;
 let focusedIdx = -1;
 let filteredResults = [];
+let currentMode = 'aut'; // 'aut' | 'clt'
 
 /* ─── Formatting ─────────────────────────────────────────────────────────────── */
 function parseFmt(s) {
@@ -738,6 +769,53 @@ function irrf(base) {
   if (base <= 4664.68) return Math.max(0, base * 0.225  - 675.49);
   return Math.max(0, base * 0.275 - 908.73);
 }
+/* ─── INSS empregado (tabela progressiva 2026 estimada) ─────────────────────── */
+function inssEmpregado(bruto) {
+  const faixas = [
+    { ate: 1621.00, al: 0.075 },
+    { ate: 2981.56, al: 0.09  },
+    { ate: 4473.45, al: 0.12  },
+    { ate: 8710.01, al: 0.14  },
+  ];
+  let inss = 0, prev = 0;
+  for (const f of faixas) {
+    if (bruto <= prev) break;
+    inss += (Math.min(bruto, f.ate) - prev) * f.al;
+    prev = f.ate;
+    if (bruto <= f.ate) break;
+  }
+  return inss;
+}
+
+/* ─── Mode switch ────────────────────────────────────────────────────────────── */
+function setMode(mode) {
+  currentMode = mode;
+  document.body.classList.toggle('clt-mode', mode === 'clt');
+  document.getElementById('btn-aut').classList.toggle('active', mode === 'aut');
+  document.getElementById('btn-clt').classList.toggle('active', mode === 'clt');
+
+  if (mode === 'clt') {
+    document.getElementById('fat-label').textContent = 'Salário bruto CLT';
+    document.getElementById('pf-eyebrow').textContent = 'Situação Atual';
+    document.getElementById('pf-title').textContent = 'CLT';
+    document.getElementById('pf-sub').textContent = 'Desconto em folha — INSS + IRRF';
+    document.getElementById('pf-total-lbl').textContent = 'Total descontos';
+    document.getElementById('pt-pf-lbl').innerHTML = 'CLT <small>Descontos em folha</small>';
+    document.getElementById('pt-diff-hdr').textContent = 'Diferença vs. CLT';
+    document.getElementById('hero-metric-per-pf').textContent = 'CLT vs. ME Simples Nacional';
+  } else {
+    document.getElementById('fat-label').textContent = 'Faturamento mensal';
+    document.getElementById('pf-eyebrow').textContent = 'Pessoa Física';
+    document.getElementById('pf-title').textContent = 'Carnê-Leão';
+    document.getElementById('pf-sub').textContent = 'IRPF mensal — autônomo(a)';
+    document.getElementById('pf-total-lbl').textContent = 'Total mensal';
+    document.getElementById('pt-pf-lbl').innerHTML = 'Pessoa Física <small>Carnê-leão</small>';
+    document.getElementById('pt-diff-hdr').textContent = 'Diferença vs. PF';
+    document.getElementById('hero-metric-per-pf').textContent = 'PF vs. ME Simples Nacional';
+  }
+  update();
+}
+
 function dasSimples(fat) {
   const rbt = fat * 12;
   if (rbt <= 180000) return fat * 0.06;
@@ -950,14 +1028,48 @@ function renderMeiCard(fat) {
 /* ─── Main update ────────────────────────────────────────────────────────────── */
 function update() {
   const fat  = parseFmt(document.getElementById('fat').value);
-  const desp = parseFmt(document.getElementById('desp').value);
+  const desp = currentMode === 'aut' ? parseFmt(document.getElementById('desp').value) : 0;
 
-  // PF
-  const pf_base  = Math.max(0, fat - desp);
-  const pf_irrf  = irrf(pf_base);
-  const pf_total = INSS_PF + C.issAnual / 12 + pf_irrf + C.contabPF;
+  // Sync fat input
+  if (document.activeElement !== document.getElementById('fat')) {
+    document.getElementById('fat').value = fmtInt(fat);
+  }
+  document.getElementById('fat-sl').value = Math.min(fat, 50000);
 
-  // ME Simples — pró-labore com piso no salário mínimo
+  let ref_total; // reference scenario total (PF or CLT)
+
+  if (currentMode === 'aut') {
+    // ── Autônomo mode ──────────────────────────────────────────────────────────
+    const pf_base  = Math.max(0, fat - desp);
+    const pf_irrf  = irrf(pf_base);
+    const pf_total = INSS_PF + C.issAnual / 12 + pf_irrf + C.contabPF;
+    ref_total = pf_total;
+
+    document.getElementById('pf-fat').textContent   = BRL(fat);
+    document.getElementById('pf-desp').textContent  = '(' + BRL(desp) + ')';
+    document.getElementById('pf-base').textContent  = BRL(pf_base);
+    document.getElementById('pf-inss').textContent  = BRL(INSS_PF);
+    document.getElementById('pf-irrf').textContent  = BRL(pf_irrf);
+    document.getElementById('pf-total').textContent = BRL(pf_total);
+
+  } else {
+    // ── CLT mode ───────────────────────────────────────────────────────────────
+    const clt_inss  = inssEmpregado(fat);
+    const clt_base  = Math.max(0, fat - clt_inss);
+    const clt_irrf  = irrf(clt_base);
+    const clt_desc  = clt_inss + clt_irrf;
+    const clt_liq   = fat - clt_desc;
+    ref_total = clt_desc;
+
+    document.getElementById('clt-bruto').textContent   = BRL(fat);
+    document.getElementById('clt-inss').textContent    = BRL(clt_inss);
+    document.getElementById('clt-irrf-val').textContent = BRL(clt_irrf);
+    document.getElementById('clt-desc').textContent    = BRL(clt_desc);
+    document.getElementById('clt-liq').textContent     = BRL(clt_liq);
+    document.getElementById('pf-total').textContent    = BRL(clt_desc);
+  }
+
+  // ── ME Simples — pró-labore com piso no salário mínimo ─────────────────────
   const me_pro_raw = fat * C.proLR;
   const me_pro     = Math.max(me_pro_raw, C.salMin);
   const isFloored  = me_pro > me_pro_raw;
@@ -968,21 +1080,6 @@ function update() {
   const me_rate    = dasRate(fat);
   const me_total   = me_inss + me_irrf + me_das + C.honME;
 
-  // Sync fat input
-  if (document.activeElement !== document.getElementById('fat')) {
-    document.getElementById('fat').value = fmtInt(fat);
-  }
-  document.getElementById('fat-sl').value = Math.min(fat, 50000);
-
-  // PF card
-  document.getElementById('pf-fat').textContent   = BRL(fat);
-  document.getElementById('pf-desp').textContent  = '(' + BRL(desp) + ')';
-  document.getElementById('pf-base').textContent  = BRL(pf_base);
-  document.getElementById('pf-inss').textContent  = BRL(INSS_PF);
-  document.getElementById('pf-irrf').textContent  = BRL(pf_irrf);
-  document.getElementById('pf-total').textContent = BRL(pf_total);
-
-  // ME card
   document.getElementById('me-fat').textContent   = BRL(fat);
   document.getElementById('me-pro').textContent   = BRL(me_pro);
   document.getElementById('me-pro-note').textContent = isFloored ? '(mínimo sal. mín.)' : '(28%)';
@@ -993,41 +1090,54 @@ function update() {
   document.getElementById('me-pct').textContent   = '(' + PCT(me_rate) + ')';
   document.getElementById('me-total').textContent = BRL(me_total);
 
-  // MEI card
+  // ── MEI card ───────────────────────────────────────────────────────────────
   const meiTotal = renderMeiCard(fat);
 
-  // Hero + table
-  const saving = pf_total - me_total;
+  // ── Hero ───────────────────────────────────────────────────────────────────
+  const saving = ref_total - me_total;
   const hero = document.getElementById('hero');
-  const heroInner = document.getElementById('hero-inner');
   hero.className = saving >= 0 ? 'hero hero--save section-gap' : 'hero hero--pf section-gap';
-  if (saving >= 0) {
-    document.getElementById('hero-tag').textContent = 'Abrir CNPJ compensa';
-    document.getElementById('hero-hl').textContent = 'Com uma Microempresa, você economiza todo mês';
+  if (currentMode === 'clt') {
+    if (saving >= 0) {
+      document.getElementById('hero-tag').textContent = 'Migrar para PJ compensa';
+      document.getElementById('hero-hl').textContent = 'Como Microempresa, você paga menos imposto que na CLT';
+    } else {
+      document.getElementById('hero-tag').textContent = 'CLT tem menor carga tributária';
+      document.getElementById('hero-hl').textContent = 'Neste cenário, os descontos CLT são menores que a ME';
+    }
+    document.getElementById('hero-cap').textContent =
+      saving >= 0
+        ? 'Comparando descontos CLT vs. encargos ME Simples Nacional. Atenção: CLT inclui FGTS, 13º e férias — avalie o pacote completo com a contadora.'
+        : 'Os descontos CLT são menores neste nível. Considere também os benefícios trabalhistas da CLT.';
   } else {
-    document.getElementById('hero-tag').textContent = 'Autônomo(a) é mais vantajoso';
-    document.getElementById('hero-hl').textContent = 'Neste cenário, o carnê-leão é a opção mais econômica';
+    if (saving >= 0) {
+      document.getElementById('hero-tag').textContent = 'Abrir CNPJ compensa';
+      document.getElementById('hero-hl').textContent = 'Com uma Microempresa, você economiza todo mês';
+    } else {
+      document.getElementById('hero-tag').textContent = 'Autônomo(a) é mais vantajoso';
+      document.getElementById('hero-hl').textContent = 'Neste cenário, o carnê-leão é a opção mais econômica';
+    }
+    document.getElementById('hero-cap').textContent =
+      saving >= 0
+        ? 'Comparando Pessoa Física vs. Microempresa Simples Nacional, com os dados informados.'
+        : 'A Microempresa é mais cara neste nível de faturamento.';
   }
   document.getElementById('h-mo').textContent = BRL(Math.abs(saving));
   document.getElementById('h-yr').textContent = BRL(Math.abs(saving) * 12);
-  document.getElementById('hero-cap').textContent =
-    saving >= 0
-      ? 'Comparando Pessoa Física vs. Microempresa Simples Nacional, com os dados informados.'
-      : 'A Microempresa é mais cara neste nível de faturamento.';
 
-  // Projection table
-  document.getElementById('pt-pf-mo').textContent = BRL(pf_total);
-  document.getElementById('pt-pf-yr').textContent = BRL(pf_total * 12);
+  // ── Projection table ────────────────────────────────────────────────────────
+  document.getElementById('pt-pf-mo').textContent = BRL(ref_total);
+  document.getElementById('pt-pf-yr').textContent = BRL(ref_total * 12);
   document.getElementById('pt-me-mo').textContent = BRL(me_total);
   document.getElementById('pt-me-yr').textContent = BRL(me_total * 12);
-  const diff = pf_total - me_total;
+  const diff = ref_total - me_total;
   const diffEl = document.getElementById('pt-diff');
   diffEl.textContent = diff >= 0 ? '− ' + BRL(diff * 12) + '/ano' : '+ ' + BRL(Math.abs(diff) * 12) + '/ano (mais caro)';
   diffEl.className = diff >= 0 ? 'd-pos' : 'd-neg';
 
   // MEI row in table
   if (meiTotal !== null) {
-    const meiDiff = pf_total - meiTotal;
+    const meiDiff = ref_total - meiTotal;
     const meiDiffEl = document.getElementById('pt-mei-diff');
     meiDiffEl.textContent = meiDiff >= 0 ? '− ' + BRL(meiDiff * 12) + '/ano' : '+ ' + BRL(Math.abs(meiDiff) * 12) + '/ano';
     meiDiffEl.className = meiDiff >= 0 ? 'd-pos' : 'd-neg';
