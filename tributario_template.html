@@ -1,0 +1,1076 @@
+<title>Planejamento Tributário</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700&family=Inter:wght@300;400;500;600;700&display=swap">
+<style>
+/* ─── Tokens ──────────────────────────────────────────────────────────────── */
+:root {
+  --bg:             #EDE8DC;
+  --surface:        #F7F3EC;
+  --surface-raised: #FFFFFF;
+  --border:         #D4C4A8;
+  --border-soft:    #E4D8C4;
+  --text:           #2C1506;
+  --text-muted:     #7D5A42;
+  --text-faint:     #A89070;
+  --choc:           #6B3218;
+  --choc-mid:       #8A4220;
+  --caramel:        #C49060;
+  --caramel-light:  #F0E4D0;
+  --salvia:         #4E7A5C;
+  --salvia-light:   #E2EEE6;
+  --salvia-text:    #2E5C3E;
+  --terra:          #A85A28;
+  --terra-light:    #F5E4D4;
+  --terra-text:     #7A3E16;
+  --shadow-sm: 0 1px 3px rgba(44,21,6,.07), 0 1px 2px rgba(44,21,6,.05);
+  --shadow-md: 0 4px 14px rgba(44,21,6,.09), 0 2px 4px rgba(44,21,6,.06);
+  --shadow-lg: 0 16px 40px rgba(44,21,6,.11), 0 4px 8px rgba(44,21,6,.07);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#120804;--surface:#1C0E06;--surface-raised:#251508;
+    --border:#3A1E0E;--border-soft:#2C1408;
+    --text:#EDE8DC;--text-muted:#C4A080;--text-faint:#8A6850;
+    --choc:#3A1A0A;--choc-mid:#5A2A10;--caramel:#8A6040;--caramel-light:#2A1406;
+    --salvia:#5C9070;--salvia-light:#0C1E10;--salvia-text:#80B894;
+    --terra:#C07040;--terra-light:#200C04;--terra-text:#D89060;
+    --shadow-sm:0 1px 3px rgba(0,0,0,.35);--shadow-md:0 4px 14px rgba(0,0,0,.45);--shadow-lg:0 16px 40px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#120804;--surface:#1C0E06;--surface-raised:#251508;
+  --border:#3A1E0E;--border-soft:#2C1408;
+  --text:#EDE8DC;--text-muted:#C4A080;--text-faint:#8A6850;
+  --choc:#3A1A0A;--choc-mid:#5A2A10;--caramel:#8A6040;--caramel-light:#2A1406;
+  --salvia:#5C9070;--salvia-light:#0C1E10;--salvia-text:#80B894;
+  --terra:#C07040;--terra-light:#200C04;--terra-text:#D89060;
+  --shadow-sm:0 1px 3px rgba(0,0,0,.35);--shadow-md:0 4px 14px rgba(0,0,0,.45);--shadow-lg:0 16px 40px rgba(0,0,0,.55);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:16px;-webkit-text-size-adjust:100%;}
+body{font-family:'Inter',system-ui,sans-serif;font-size:.9375rem;line-height:1.6;color:var(--text);background:var(--bg);min-height:100vh;}
+button{font-family:inherit;cursor:pointer;}
+input,textarea{font-family:inherit;}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.header{
+  background:linear-gradient(135deg,#3E1A08 0%,#6B3218 55%,#9A5030 100%);
+  padding:2.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1.25rem;
+}
+.header-left{display:flex;align-items:center;gap:1.125rem;}
+.monogram{
+  width:50px;height:50px;border:1.5px solid rgba(255,255,255,.2);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Fraunces',serif;font-size:1.125rem;font-weight:600;
+  color:rgba(255,255,255,.9);letter-spacing:.04em;flex-shrink:0;
+  background:rgba(255,255,255,.06);user-select:none;
+}
+.header-eyebrow{font-size:.625rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.2rem;}
+.header-name-wrap{position:relative;}
+.header-name-input{
+  font-family:'Fraunces',serif;font-size:1.4375rem;font-weight:700;color:#fff;
+  background:transparent;border:none;outline:none;width:280px;
+  border-bottom:1px solid rgba(255,255,255,.15);padding-bottom:1px;
+  transition:border-color .2s;
+}
+.header-name-input::placeholder{color:rgba(255,255,255,.35);font-style:italic;}
+.header-name-input:focus{border-bottom-color:rgba(255,255,255,.5);}
+.header-sub{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:.15rem;}
+.header-right{text-align:right;}
+.prep-by{font-size:.7rem;color:rgba(255,255,255,.35);margin-bottom:.15rem;letter-spacing:.05em;}
+.prep-name{font-size:.9375rem;font-weight:600;color:rgba(255,255,255,.8);}
+.prep-role{font-size:.75rem;color:rgba(255,255,255,.4);}
+.header-stripe{height:3px;background:linear-gradient(90deg,#C49060 0%,#E8C090 50%,#C49060 100%);margin-bottom:2.5rem;}
+.page{max-width:960px;margin:0 auto;padding:0 1.5rem 4rem;}
+.section-label{font-size:.65rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--text-faint);margin-bottom:.75rem;}
+.section-gap{margin-bottom:2rem;}
+
+/* ─── Activity card ──────────────────────────────────────────────────────── */
+.activity-card{
+  background:var(--surface-raised);border:1px solid var(--border-soft);
+  border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  padding:1.5rem;margin-bottom:2rem;
+}
+.activity-card-title{
+  font-family:'Fraunces',serif;font-size:1rem;font-weight:600;
+  color:var(--text);margin-bottom:1rem;
+}
+.activity-search-wrap{position:relative;}
+.activity-search-row{display:flex;gap:.625rem;align-items:center;}
+.activity-search-input{
+  flex:1;padding:.65rem .875rem .65rem 2.5rem;
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface);color:var(--text);font-size:.9375rem;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.activity-search-input:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(196,144,96,.18);}
+.search-icon{position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--text-faint);pointer-events:none;}
+.activity-clear{
+  padding:.5rem .875rem;border:1px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--surface);color:var(--text-muted);font-size:.8125rem;
+  white-space:nowrap;transition:background .15s;
+}
+.activity-clear:hover{background:var(--caramel-light);}
+.activity-results{
+  position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:20;
+  background:var(--surface-raised);border:1px solid var(--border);
+  border-radius:var(--radius-sm);box-shadow:var(--shadow-md);
+  max-height:280px;overflow-y:auto;display:none;
+}
+.activity-results.open{display:block;}
+.activity-result{
+  display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;
+  cursor:pointer;border-bottom:1px solid var(--border-soft);
+  transition:background .12s;
+}
+.activity-result:last-child{border-bottom:none;}
+.activity-result:hover,.activity-result.focused{background:var(--caramel-light);}
+.ar-cnae{font-size:.7rem;font-weight:600;color:var(--text-faint);letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.ar-nome{flex:1;font-size:.875rem;color:var(--text);}
+.ar-grp{font-size:.7rem;color:var(--text-faint);}
+.ar-badge{font-size:.65rem;font-weight:700;padding:.15rem .45rem;border-radius:3px;white-space:nowrap;flex-shrink:0;}
+.ar-badge.ok{background:var(--salvia-light);color:var(--salvia-text);}
+.ar-badge.vedada{background:var(--terra-light);color:var(--terra-text);}
+.activity-result.is-vedada .ar-nome{color:var(--terra-text);}
+.activity-empty{padding:1rem;font-size:.875rem;color:var(--text-faint);text-align:center;}
+
+.activity-selected{
+  margin-top:.875rem;padding:.875rem 1.125rem;
+  border-radius:var(--radius-sm);border:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:.875rem;
+}
+.activity-selected.is-ok{background:var(--salvia-light);border-color:var(--salvia);}
+.activity-selected.is-vedada{background:var(--terra-light);border-color:var(--terra);}
+.activity-selected.is-none{background:var(--caramel-light);border-color:var(--border-soft);}
+.as-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.as-icon.ok{background:var(--salvia);}
+.as-icon.vedada{background:var(--terra);}
+.as-icon.none{background:var(--caramel);}
+.as-icon svg{width:15px;height:15px;fill:#fff;}
+.as-info{flex:1;}
+.as-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.2rem;}
+.is-ok .as-label{color:var(--salvia-text);}
+.is-vedada .as-label{color:var(--terra-text);}
+.is-none .as-label{color:var(--text-muted);}
+.as-nome{font-size:.9375rem;font-weight:600;color:var(--text);}
+.as-meta{font-size:.775rem;color:var(--text-muted);margin-top:.1rem;}
+.as-motivo{font-size:.8125rem;color:var(--terra-text);margin-top:.25rem;font-style:italic;}
+
+/* ─── Inputs ─────────────────────────────────────────────────────────────── */
+.inputs-card{background:var(--surface-raised);border:1px solid var(--border-soft);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1.5rem;}
+.inputs-title{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;margin-bottom:1.25rem;color:var(--text);}
+.inputs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+@media(max-width:600px){.inputs-grid{grid-template-columns:1fr;}}
+.input-group label{display:block;font-size:.8125rem;font-weight:600;color:var(--text-muted);margin-bottom:.45rem;letter-spacing:.02em;}
+.input-wrap{display:flex;align-items:center;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);overflow:hidden;transition:border-color .2s;}
+.input-wrap:focus-within{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(196,144,96,.18);}
+.input-pfx{padding:.625rem .75rem;font-size:.875rem;font-weight:600;color:var(--text-muted);background:var(--caramel-light);border-right:1px solid var(--border);user-select:none;}
+.input-wrap input{flex:1;padding:.625rem .875rem;border:none;background:transparent;color:var(--text);font-size:1rem;font-weight:500;outline:none;font-variant-numeric:tabular-nums;}
+.slider-row{margin-top:.625rem;}
+input[type=range]{width:100%;accent-color:var(--caramel);cursor:pointer;}
+.slider-labels{display:flex;justify-content:space-between;font-size:.7rem;color:var(--text-faint);margin-top:.25rem;}
+.input-hint{font-size:.75rem;color:var(--text-faint);margin-top:.4rem;}
+
+/* ─── Accordion ──────────────────────────────────────────────────────────── */
+.despesas-acc{background:var(--surface-raised);border:1px solid var(--border-soft);border-radius:var(--radius);overflow:hidden;}
+.acc-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;background:transparent;border:none;color:var(--text-muted);font-size:.8125rem;transition:background .15s;}
+.acc-trigger:hover{background:var(--caramel-light);}
+.acc-trigger-lbl{display:flex;align-items:center;gap:.5rem;font-weight:500;}
+.acc-chevron{width:16px;height:16px;transition:transform .25s;flex-shrink:0;}
+.acc-trigger[aria-expanded=true] .acc-chevron{transform:rotate(180deg);}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .3s ease;}
+.acc-body.open{max-height:700px;}
+.acc-inner{padding:0 1.25rem 1.25rem;border-top:1px solid var(--border-soft);}
+.acc-inner h4{font-size:.8125rem;font-weight:700;color:var(--text-muted);margin:.875rem 0 .625rem;text-transform:uppercase;letter-spacing:.06em;}
+.desp-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.desp-item{display:flex;align-items:flex-start;gap:.6rem;font-size:.8125rem;}
+.desp-dot{width:6px;height:6px;background:var(--caramel);border-radius:50%;flex-shrink:0;margin-top:.45rem;}
+.desp-main{font-weight:500;color:var(--text);}
+.desp-sub{font-size:.75rem;color:var(--text-faint);margin-top:.1rem;}
+.desp-note{margin-top:.875rem;font-size:.8rem;color:var(--text-muted);background:var(--caramel-light);border-radius:var(--radius-sm);padding:.75rem 1rem;border-left:3px solid var(--caramel);}
+
+/* ─── Scenarios grid ─────────────────────────────────────────────────────── */
+.scenarios-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;align-items:start;}
+@media(max-width:720px){.scenarios-grid{grid-template-columns:1fr;}}
+.sc-card{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);}
+.sc-header{padding:1.375rem 1.375rem 1.125rem;}
+.sc-card--pf .sc-header{background:linear-gradient(135deg,var(--choc) 0%,var(--choc-mid) 100%);}
+.sc-card--mei .sc-header{background:linear-gradient(135deg,#2A5C3A 0%,var(--salvia) 100%);}
+.sc-card--me .sc-header{background:linear-gradient(135deg,#3A2A0A 0%,#7A5218 100%);}
+.sc-eyebrow{font-size:.625rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.25rem;}
+.sc-title{font-family:'Fraunces',serif;font-size:1.125rem;font-weight:700;color:#fff;line-height:1.2;}
+.sc-sub{font-size:.75rem;color:rgba(255,255,255,.5);margin-top:.15rem;}
+.sc-body{background:var(--surface-raised);padding:1.25rem 1.375rem;border:1px solid var(--border-soft);border-top:none;}
+.sc-row{display:flex;justify-content:space-between;align-items:baseline;padding:.3rem 0;font-size:.8125rem;}
+.sc-row--dim .sc-row-lbl{color:var(--text-muted);}
+.sc-row--dim .sc-row-val{color:var(--text-muted);font-variant-numeric:tabular-nums;}
+.sc-row--cost .sc-row-lbl{color:var(--text);}
+.sc-row--cost .sc-row-val{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;}
+.sc-divider{border:none;border-top:1px solid var(--border-soft);margin:.5rem 0;}
+.sc-total{display:flex;justify-content:space-between;align-items:baseline;padding:.4rem 0 .1rem;}
+.sc-total-lbl{font-size:.875rem;font-weight:600;color:var(--text-muted);}
+.sc-total-val{font-family:'Fraunces',serif;font-size:1.375rem;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;}
+.mei-obs{background:var(--surface);border-top:1px solid var(--border-soft);padding:1rem 1.375rem;}
+.mei-obs-title{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:.625rem;}
+.mei-obs-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.mei-obs-item{display:flex;align-items:flex-start;gap:.5rem;font-size:.775rem;}
+.mei-obs-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:.5rem;}
+.mei-obs-dot--ok{background:var(--salvia);}
+.mei-obs-dot--warn{background:var(--terra);}
+.mei-obs-dot--info{background:var(--caramel);}
+.mei-obs-text{color:var(--text-muted);line-height:1.5;}
+
+/* MEI vedada overlay */
+.mei-vedada-banner{
+  background:var(--terra-light);border-top:1px solid var(--terra);
+  padding:.875rem 1.375rem;display:flex;align-items:flex-start;gap:.625rem;
+}
+.mei-vedada-icon{width:22px;height:22px;background:var(--terra);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:.1rem;}
+.mei-vedada-icon svg{width:11px;height:11px;fill:#fff;}
+.mei-vedada-text{font-size:.8125rem;color:var(--terra-text);}
+.mei-vedada-text strong{display:block;font-size:.875rem;margin-bottom:.2rem;}
+
+.sc-body.dimmed{opacity:.45;pointer-events:none;}
+.mei-none-banner{
+  background:var(--caramel-light);padding:1.5rem 1.375rem;
+  border-top:1px solid var(--border-soft);text-align:center;
+}
+.mei-none-icon{font-size:1.5rem;margin-bottom:.5rem;}
+.mei-none-text{font-size:.8125rem;color:var(--text-muted);}
+
+/* limit warning */
+.sc-limit-warn{
+  background:var(--terra-light);border-radius:var(--radius-sm);
+  padding:.5rem .75rem;font-size:.75rem;color:var(--terra-text);
+  margin-top:.5rem;border:1px solid rgba(168,90,40,.25);
+}
+
+/* ─── Hero ───────────────────────────────────────────────────────────────── */
+.hero{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-lg);}
+.hero--save{background:linear-gradient(135deg,#2A5C3A 0%,var(--salvia) 100%);}
+.hero--pf  {background:linear-gradient(135deg,#4A2010 0%,#8A4220 100%);}
+.hero-inner{padding:2rem;}
+.hero-top{display:flex;align-items:flex-start;gap:1rem;margin-bottom:1.5rem;}
+.hero-icon{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.hero-icon svg{width:22px;height:22px;fill:#fff;}
+.hero-tag{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.25rem;}
+.hero-headline{font-family:'Fraunces',serif;font-size:1.125rem;font-weight:700;color:#fff;line-height:1.3;}
+.hero-metrics{display:flex;gap:2rem;flex-wrap:wrap;}
+.hero-metric-lbl{font-size:.75rem;color:rgba(255,255,255,.55);margin-bottom:.2rem;}
+.hero-metric-val{font-family:'Fraunces',serif;font-size:1.75rem;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;}
+.hero-metric-per{font-size:.75rem;color:rgba(255,255,255,.4);margin-top:.1rem;}
+.hero-caption{font-size:.8rem;color:rgba(255,255,255,.5);margin-top:1.25rem;}
+
+/* ─── Projection table ───────────────────────────────────────────────────── */
+.proj-card{background:var(--surface-raised);border:1px solid var(--border-soft);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;}
+.proj-hdr{padding:1.25rem 1.5rem 1rem;border-bottom:1px solid var(--border-soft);}
+.proj-title{font-family:'Fraunces',serif;font-size:1rem;font-weight:600;color:var(--text);}
+.proj-sub{font-size:.8rem;color:var(--text-faint);margin-top:.15rem;}
+.proj-wrap{overflow-x:auto;}
+.proj-tbl{width:100%;border-collapse:collapse;font-size:.875rem;}
+.proj-tbl th{background:var(--surface);padding:.75rem 1.25rem;text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint);border-bottom:1px solid var(--border);}
+.proj-tbl td{padding:.875rem 1.25rem;border-bottom:1px solid var(--border-soft);font-variant-numeric:tabular-nums;color:var(--text);}
+.proj-tbl tr:last-child td{border-bottom:none;}
+.proj-tbl td.lbl{font-weight:500;}
+.proj-tbl td.lbl small{display:block;font-size:.75rem;color:var(--text-faint);font-weight:400;}
+.proj-tbl .d-pos{color:var(--salvia-text);font-weight:700;}
+.proj-tbl .d-neg{color:var(--terra-text);font-weight:700;}
+
+/* ─── Notes ──────────────────────────────────────────────────────────────── */
+.notes-card{background:var(--caramel-light);border:1px solid var(--border-soft);border-radius:var(--radius);padding:1.5rem;}
+.notes-hdr{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint);margin-bottom:.875rem;}
+.notes-list{list-style:none;display:flex;flex-direction:column;gap:.4rem;}
+.notes-list li{font-size:.8125rem;color:var(--text-muted);padding-left:1rem;position:relative;}
+.notes-list li::before{content:"·";position:absolute;left:0;color:var(--caramel);}
+.notes-disc{margin-top:1rem;font-size:.775rem;color:var(--text-faint);font-style:italic;line-height:1.6;}
+</style>
+
+<!-- ── Header ──────────────────────────────────────────────────────────────── -->
+<div class="header">
+  <div class="header-left">
+    <div class="monogram" id="mono">?</div>
+    <div>
+      <div class="header-eyebrow">Planejamento Tributário</div>
+      <div class="header-name-wrap">
+        <input class="header-name-input" id="client-name" type="text"
+               placeholder="Nome do Cliente"
+               maxlength="60"
+               oninput="updateMonogram()"
+               autocomplete="off">
+      </div>
+      <div class="header-sub" id="header-activity-sub">Selecione a atividade abaixo</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="prep-by">Elaborado por</div>
+    <div class="prep-name">Jéssica Pereira</div>
+    <div class="prep-role">Contadora · JP Contabilidade</div>
+  </div>
+</div>
+<div class="header-stripe"></div>
+
+<!-- ── Page ────────────────────────────────────────────────────────────────── -->
+<div class="page">
+
+  <!-- ── Activity selector ─────────────────────────────────────────────────── -->
+  <div class="section-label">Atividade do cliente</div>
+  <div class="activity-card section-gap">
+    <div class="activity-search-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <div class="activity-search-row">
+        <input class="activity-search-input" id="act-search" type="text"
+               placeholder="Digite a atividade ou código CNAE (ex: cabeleireiro, 9602…)"
+               autocomplete="off"
+               oninput="onSearch(this.value)"
+               onkeydown="onSearchKey(event)">
+        <button class="activity-clear" id="act-clear" onclick="clearActivity()" style="display:none">✕ Limpar</button>
+      </div>
+      <div class="activity-results" id="act-results"></div>
+    </div>
+
+    <!-- Selected state -->
+    <div class="activity-selected is-none" id="act-selected">
+      <div class="as-icon none">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      </div>
+      <div class="as-info">
+        <div class="as-label">Nenhuma atividade selecionada</div>
+        <div class="as-nome" id="as-nome" style="color:var(--text-muted);font-weight:400">Busque pelo nome da profissão ou pelo código CNAE.</div>
+        <div class="as-meta" id="as-meta"></div>
+        <div class="as-motivo" id="as-motivo" style="display:none"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Inputs ─────────────────────────────────────────────────────────────── -->
+  <div class="inputs-card section-gap">
+    <div class="inputs-title">Simule o cenário</div>
+    <div class="inputs-grid">
+      <div class="input-group">
+        <label for="fat">Faturamento mensal</label>
+        <div class="input-wrap">
+          <span class="input-pfx">R$</span>
+          <input type="text" id="fat" inputmode="numeric" value="10.000">
+        </div>
+        <div class="slider-row">
+          <input type="range" id="fat-sl" min="1000" max="50000" step="500" value="10000">
+          <div class="slider-labels"><span>R$ 1.000</span><span>R$ 50.000</span></div>
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="desp">Despesas dedutíveis</label>
+        <div class="input-wrap">
+          <span class="input-pfx">R$</span>
+          <input type="text" id="desp" inputmode="numeric" value="3.000">
+        </div>
+        <div class="input-hint">Inclua INSS, ISS e demais despesas profissionais</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Accordion ──────────────────────────────────────────────────────────── -->
+  <div class="despesas-acc no-print section-gap" style="margin-top:-1.25rem">
+    <button class="acc-trigger" id="acc-btn" aria-expanded="false" onclick="toggleAcc()">
+      <span class="acc-trigger-lbl">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        O que pode entrar nas despesas dedutíveis?
+      </span>
+      <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </button>
+    <div class="acc-body" id="acc-body">
+      <div class="acc-inner">
+        <h4>Despesas aceitas no livro-caixa (carnê-leão):</h4>
+        <ul class="desp-list">
+          <li class="desp-item"><span class="desp-dot"></span><div><div class="desp-main">INSS — contribuição previdenciária</div><div class="desp-sub">Mínimo: R$ 324,20/mês (20% sobre salário mínimo de R$ 1.621)</div></div></li>
+          <li class="desp-item"><span class="desp-dot"></span><div><div class="desp-main">ISS — Imposto Sobre Serviços</div><div class="desp-sub">Estimado em R$ 83,33/mês (R$ 1.000/ano) — varia por município</div></div></li>
+          <li class="desp-item"><span class="desp-dot"></span><div><div class="desp-main">Aluguel de escritório ou sala</div></div></li>
+          <li class="desp-item"><span class="desp-dot"></span><div><div class="desp-main">Água, luz, telefone e internet</div><div class="desp-sub">Proporcional ao uso profissional</div></div></li>
+          <li class="desp-item"><span class="desp-dot"></span><div><div class="desp-main">Equipamentos, ferramentas e materiais</div></div></li>
+          <li class="desp-item"><span class="desp-dot"></span><div><div class="desp-main">Cursos, livros e assinaturas profissionais</div></div></li>
+          <li class="desp-item"><span class="desp-dot"></span><div><div class="desp-main">Transporte vinculado à atividade</div></div></li>
+          <li class="desp-item"><span class="desp-dot"></span><div><div class="desp-main">Marketing, site e publicidade</div></div></li>
+        </ul>
+        <div class="desp-note">⚠️ Guarde <strong>todos os comprovantes</strong>. Apenas despesas diretamente vinculadas à atividade são aceitas. Em dúvida, consulte a contadora antes de incluir.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Scenarios ──────────────────────────────────────────────────────────── -->
+  <div class="section-label">Comparativo de cenários</div>
+  <div class="scenarios-grid section-gap">
+
+    <!-- PF Carnê-Leão -->
+    <div class="sc-card sc-card--pf">
+      <div class="sc-header">
+        <div class="sc-eyebrow">Pessoa Física</div>
+        <div class="sc-title">Carnê-Leão</div>
+        <div class="sc-sub">IRPF mensal — autônomo(a)</div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-row sc-row--dim"><span class="sc-row-lbl">Faturamento</span><span class="sc-row-val" id="pf-fat">–</span></div>
+        <div class="sc-row sc-row--dim"><span class="sc-row-lbl">(–) Despesas dedutíveis</span><span class="sc-row-val" id="pf-desp">–</span></div>
+        <div class="sc-row sc-row--dim"><span class="sc-row-lbl">= Base IRRF</span><span class="sc-row-val" id="pf-base">–</span></div>
+        <hr class="sc-divider">
+        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">INSS (20% sal. mín.)</span><span class="sc-row-val" id="pf-inss">R$ 324,20</span></div>
+        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">ISS (≈ R$ 1.000/ano)</span><span class="sc-row-val">R$ 83,33</span></div>
+        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">IRRF — carnê-leão</span><span class="sc-row-val" id="pf-irrf">–</span></div>
+        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">Honorário contábil</span><span class="sc-row-val">R$ 180,00</span></div>
+        <hr class="sc-divider">
+        <div class="sc-total"><span class="sc-total-lbl">Total mensal</span><span class="sc-total-val" id="pf-total">–</span></div>
+      </div>
+    </div>
+
+    <!-- MEI -->
+    <div class="sc-card sc-card--mei">
+      <div class="sc-header">
+        <div class="sc-eyebrow">MEI</div>
+        <div class="sc-title">Microempreendedor</div>
+        <div class="sc-sub">Limite: R$ 81.000/ano · R$ 6.750/mês</div>
+      </div>
+
+      <!-- State: none (no activity selected) -->
+      <div id="mei-none">
+        <div class="mei-none-banner">
+          <div class="mei-none-icon">🔍</div>
+          <div class="mei-none-text">Selecione uma atividade acima para verificar a elegibilidade ao MEI.</div>
+        </div>
+      </div>
+
+      <!-- State: ok (permitted) -->
+      <div id="mei-ok" style="display:none">
+        <div class="sc-body" id="mei-ok-body">
+          <div class="sc-row sc-row--dim"><span class="sc-row-lbl">DAS fixo mensal</span><span class="sc-row-val" id="mei-das-val">–</span></div>
+          <div class="sc-row sc-row--dim"><span class="sc-row-lbl">INSS (5% sal. mín.)</span><span class="sc-row-val">incluso</span></div>
+          <hr class="sc-divider">
+          <div class="sc-total"><span class="sc-total-lbl">Total mensal</span><span class="sc-total-val" id="mei-total">–</span></div>
+          <div id="mei-limit-warn" class="sc-limit-warn" style="display:none">⚠️ Faturamento mensal acima do limite MEI (R$ 6.750). Desenquadramento obrigatório ao ultrapassar R$ 81.000/ano.</div>
+        </div>
+        <div class="mei-obs">
+          <div class="mei-obs-title">Observações</div>
+          <ul class="mei-obs-list" id="mei-obs-list">
+            <li class="mei-obs-item"><span class="mei-obs-dot mei-obs-dot--ok"></span><span class="mei-obs-text" id="mei-obs-ativ">Atividade permitida no MEI.</span></li>
+            <li class="mei-obs-item"><span class="mei-obs-dot mei-obs-dot--info"></span><span class="mei-obs-text"><strong>Sem IRPF:</strong> Dentro do limite MEI, os rendimentos são isentos de Imposto de Renda.</span></li>
+            <li class="mei-obs-item"><span class="mei-obs-dot mei-obs-dot--info"></span><span class="mei-obs-text"><strong>Receitas unificadas:</strong> Para fins de limite do MEI, entra também a soma da PF.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- State: vedada (impeditiva) -->
+      <div id="mei-vedada" style="display:none">
+        <div class="sc-body dimmed">
+          <div class="sc-row sc-row--dim"><span class="sc-row-lbl">DAS fixo mensal</span><span class="sc-row-val">–</span></div>
+          <div class="sc-row sc-row--dim"><span class="sc-row-lbl">INSS (5% sal. mín.)</span><span class="sc-row-val">–</span></div>
+          <hr class="sc-divider">
+          <div class="sc-total"><span class="sc-total-lbl">Total mensal</span><span class="sc-total-val">Indisponível</span></div>
+        </div>
+        <div class="mei-vedada-banner">
+          <div class="mei-vedada-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+          <div class="mei-vedada-text">
+            <strong>Atividade Vedada ao MEI</strong>
+            <span id="mei-vedada-motivo">Esta atividade não é permitida no MEI.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ME Simples Nacional -->
+    <div class="sc-card sc-card--me">
+      <div class="sc-header">
+        <div class="sc-eyebrow">Microempresa</div>
+        <div class="sc-title">Simples Nacional</div>
+        <div class="sc-sub">Anexo III · Fator R ≥ 28%</div>
+      </div>
+      <div class="sc-body">
+        <div class="sc-row sc-row--dim"><span class="sc-row-lbl">Faturamento</span><span class="sc-row-val" id="me-fat">–</span></div>
+        <div class="sc-row sc-row--dim"><span class="sc-row-lbl">Pró-labore <span id="me-pro-note" style="font-size:.7rem"></span></span><span class="sc-row-val" id="me-pro">–</span></div>
+        <div class="sc-row sc-row--dim"><span class="sc-row-lbl">Base IRRF pró-labore</span><span class="sc-row-val" id="me-base">–</span></div>
+        <hr class="sc-divider">
+        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">INSS (11% pró-labore)</span><span class="sc-row-val" id="me-inss">–</span></div>
+        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">IRRF sobre pró-labore</span><span class="sc-row-val" id="me-irrf">–</span></div>
+        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">DAS Simples <span id="me-pct" style="font-size:.7rem"></span></span><span class="sc-row-val" id="me-das">–</span></div>
+        <div class="sc-row sc-row--cost"><span class="sc-row-lbl">Honorário contábil</span><span class="sc-row-val">R$ 347,00</span></div>
+        <hr class="sc-divider">
+        <div class="sc-total"><span class="sc-total-lbl">Total mensal</span><span class="sc-total-val" id="me-total">–</span></div>
+      </div>
+    </div>
+
+  </div><!-- /scenarios-grid -->
+
+  <!-- ── Hero comparison ────────────────────────────────────────────────────── -->
+  <div class="section-label">Análise comparativa</div>
+  <div class="hero section-gap" id="hero">
+    <div class="hero-inner" id="hero-inner">
+      <div class="hero-top">
+        <div class="hero-icon" id="hero-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+        </div>
+        <div>
+          <div class="hero-tag" id="hero-tag">–</div>
+          <div class="hero-headline" id="hero-hl">Ajuste o faturamento e selecione uma atividade</div>
+        </div>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <div class="hero-metric-lbl">Economia por mês</div>
+          <div class="hero-metric-val" id="h-mo">R$ 0,00</div>
+          <div class="hero-metric-per">PF vs. ME Simples Nacional</div>
+        </div>
+        <div class="hero-metric">
+          <div class="hero-metric-lbl">Economia por ano</div>
+          <div class="hero-metric-val" id="h-yr">R$ 0,00</div>
+          <div class="hero-metric-per">Projeção × 12 meses</div>
+        </div>
+      </div>
+      <div class="hero-caption" id="hero-cap">Calculando...</div>
+    </div>
+  </div>
+
+  <!-- ── Projection table ──────────────────────────────────────────────────── -->
+  <div class="proj-card section-gap">
+    <div class="proj-hdr">
+      <div class="proj-title">Projeção anual</div>
+      <div class="proj-sub">Faturamento atual × 12 meses</div>
+    </div>
+    <div class="proj-wrap">
+      <table class="proj-tbl">
+        <thead>
+          <tr><th>Cenário</th><th>Custo mensal</th><th>Custo anual</th><th>Diferença vs. PF</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="lbl">Pessoa Física <small>Carnê-leão</small></td>
+            <td id="pt-pf-mo">–</td>
+            <td id="pt-pf-yr">–</td>
+            <td>Referência</td>
+          </tr>
+          <tr id="pt-mei-row" style="display:none">
+            <td class="lbl">MEI <small>DAS fixo mensal</small></td>
+            <td id="pt-mei-mo">–</td>
+            <td id="pt-mei-yr">–</td>
+            <td id="pt-mei-diff" class="d-pos">–</td>
+          </tr>
+          <tr>
+            <td class="lbl">Microempresa <small>Simples Nacional — Anexo III</small></td>
+            <td id="pt-me-mo">–</td>
+            <td id="pt-me-yr">–</td>
+            <td id="pt-diff" class="d-pos">–</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── Notes ─────────────────────────────────────────────────────────────── -->
+  <div class="notes-card">
+    <div class="notes-hdr">Notas técnicas e premissas</div>
+    <ul class="notes-list">
+      <li>Salário mínimo de referência 2026: <strong>R$ 1.621</strong></li>
+      <li>INSS autônomo (PF): contribuição mínima de 20% sobre salário mínimo = R$ 324,20/mês</li>
+      <li>INSS sócio-administrador (ME): 11% sobre pró-labore, retido na fonte</li>
+      <li>Pró-labore (ME): 28% do faturamento, <strong>mínimo de R$ 1.621</strong> (salário mínimo)</li>
+      <li>Isenção IRRF 2026: rendimentos mensais até <strong>R$ 5.000,00</strong> (isenção ampliada)</li>
+      <li>Simples Nacional: Anexo III — exige Fator R ≥ 28% (pró-labore ÷ faturamento). Pró-labore fixado em 28% ou no mínimo salarial para garantir enquadramento</li>
+      <li>DAS calculado sobre a RBT12 estimada (faturamento × 12)</li>
+      <li>MEI — DAS 2026: Serviços R$ 86,05 · Comércio/Indústria R$ 82,05 · Ambos R$ 87,05</li>
+      <li>Honorário contábil: R$ 180/mês (PF) · R$ 347/mês (ME Simples)</li>
+      <li>ISS estimado em R$ 1.000/ano (R$ 83,33/mês) — varia conforme alíquota municipal</li>
+      <li>Lista de atividades MEI baseada na Resolução CGSIM/2026</li>
+    </ul>
+    <p class="notes-disc">Este planejamento é uma estimativa para fins analíticos e não substitui a análise individualizada da contadora. Os valores reais podem variar conforme a legislação, o faturamento efetivo e as despesas realizadas. Elaborado em agosto/2026.</p>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+'use strict';
+
+/* ─── CNAE Database ────────────────────────────────────────────────────────── */
+// m: 1 = permitida no MEI, 0 = impeditiva
+// t: 'iss' / 'icms' / 'ambos' — tipo de imposto no DAS MEI
+const DB = [
+  // Beleza
+  {g:'Beleza',    c:'9602-5/01', n:'Cabeleireiro(a)',              k:'cabele cabeleireira salão hair beleza cabelo', m:1, t:'iss'},
+  {g:'Beleza',    c:'9602-5/01', n:'Barbeiro',                     k:'barbeiro barbearia barba cabelo masculino', m:1, t:'iss'},
+  {g:'Beleza',    c:'9602-5/01', n:'Manicure / Pedicure',          k:'manicure pedicure unhas esmalt beleza', m:1, t:'iss'},
+  {g:'Beleza',    c:'9602-5/02', n:'Esteticista / Depilação',      k:'esteticista estética depilação depiladora estetic', m:1, t:'iss'},
+  {g:'Beleza',    c:'9602-5/02', n:'Maquiador(a)',                 k:'maquiadora maquiador makeup make maquiagem beleza', m:1, t:'iss'},
+  // Construção
+  {g:'Construção',c:'4321-5/00', n:'Eletricista',                  k:'eletricista elétrica instalação elétrica luz', m:1, t:'iss'},
+  {g:'Construção',c:'4322-3/01', n:'Encanador(a) / Hidráulica',    k:'encanador encanadora hidráulica cano tubulação encanamento', m:1, t:'iss'},
+  {g:'Construção',c:'4330-4/04', n:'Pintor(a) de Imóveis',         k:'pintor pintora pintura predial imóvel parede', m:1, t:'iss'},
+  {g:'Construção',c:'4330-4/05', n:'Azulejista / Ceramista',       k:'azulejista ceramista revestimento piso cerâmica azulejo', m:1, t:'iss'},
+  {g:'Construção',c:'4330-4/03', n:'Gesseiro',                     k:'gesseiro gesso estuque teto reboco', m:1, t:'iss'},
+  {g:'Construção',c:'4399-1/03', n:'Pedreiro(a) / Alvenaria',      k:'pedreiro pedreiro alvenaria construção obra tijolo', m:1, t:'iss'},
+  {g:'Construção',c:'4391-6/00', n:'Carpinteiro(a)',                k:'carpinteiro carpinteira marceneiro madeira carpintaria', m:1, t:'iss'},
+  {g:'Construção',c:'4330-4/02', n:'Montador de Portas e Janelas', k:'esquadria janela porta vidraça montador vidro', m:1, t:'iss'},
+  {g:'Construção',c:'4322-3/02', n:'Instalador de Ar-Condicionado',k:'ar condicionado ar-condicionado refrigeração instalador split', m:1, t:'iss'},
+  {g:'Construção',c:'4313-4/00', n:'Jardineiro(a)',                 k:'jardim jardineiro jardinagem paisagismo grama planta', m:1, t:'iss'},
+  {g:'Construção',c:'4399-1/06', n:'Impermeabilizador',            k:'impermeabilização impermeabilizador laje telhado', m:1, t:'iss'},
+  {g:'Construção',c:'4391-6/00', n:'Marceneiro(a)',                 k:'marceneiro marcenaria móvel planejado madeira', m:1, t:'iss'},
+  // Alimentação
+  {g:'Alimentação',c:'5611-2/03',n:'Lanchonete / Salgadeiro(a)',   k:'lanche lanchonete salgado salgadeira sanduíche', m:1, t:'icms'},
+  {g:'Alimentação',c:'5611-2/01',n:'Restaurante / Marmitex',       k:'restaurante marmitex marmita refeição comida', m:1, t:'icms'},
+  {g:'Alimentação',c:'5612-1/00',n:'Buffet / Fornecimento de Refeições',k:'buffet catering refeições coletivas fornecimento festa', m:1, t:'icms'},
+  {g:'Alimentação',c:'4721-1/02',n:'Doceiro(a) / Confeiteiro(a)',  k:'doce confeiteiro confeiteira bolo brigadeiro torta sobremesa', m:1, t:'icms'},
+  {g:'Alimentação',c:'4721-1/02',n:'Padeiro(a)',                   k:'padeiro padeira padaria pão panificação', m:1, t:'icms'},
+  {g:'Alimentação',c:'5611-2/03',n:'Food Truck / Comida de Rua',   k:'food truck comida rua vendedor ambulante trator', m:1, t:'icms'},
+  {g:'Alimentação',c:'4729-6/99',n:'Verdureiro(a) / Feirante',     k:'verdureiro feirante feira legume fruta mercado', m:1, t:'icms'},
+  {g:'Alimentação',c:'1099-6/99',n:'Produtor de Alimentos Artesanais',k:'alimento artesanal produção caseiro geleia mel', m:1, t:'icms'},
+  // Comércio
+  {g:'Comércio',  c:'4781-4/00', n:'Comércio de Vestuário / Roupas',k:'roupa vestuário moda boutique loja roupa confecção', m:1, t:'icms'},
+  {g:'Comércio',  c:'4782-2/01', n:'Comércio de Calçados',         k:'calçado sapato tênis sapataria loja calçado', m:1, t:'icms'},
+  {g:'Comércio',  c:'4712-1/00', n:'Mercearia / Minimercado',      k:'mercearia minimercado armazém venda mercadinho', m:1, t:'icms'},
+  {g:'Comércio',  c:'4789-0/01', n:'Artesanato / Artesão(ã)',      k:'artesão artesã artesanato peças artesanais', m:1, t:'icms'},
+  {g:'Comércio',  c:'4759-8/99', n:'Artigos Domésticos / Utilidades',k:'artigos domésticos utilidades panelas doméstico utilidade', m:1, t:'icms'},
+  {g:'Comércio',  c:'4772-5/00', n:'Cosméticos / Perfumaria',      k:'cosmético perfume perfumaria beleza produto beauty', m:1, t:'icms'},
+  {g:'Comércio',  c:'4785-7/99', n:'Brechó / Artigos Usados',      k:'usado brechó segunda mão vintage', m:1, t:'icms'},
+  {g:'Comércio',  c:'4784-9/00', n:'Artigos Esportivos',           k:'esportivo esporte fitness artigos esporte', m:1, t:'icms'},
+  {g:'Comércio',  c:'4755-5/03', n:'Cama, Mesa e Banho',           k:'cama mesa banho têxtil enxoval', m:1, t:'icms'},
+  {g:'Comércio',  c:'4789-0/01', n:'Bijuteria / Acessórios',       k:'bijuteria acessório joia artesanal biju', m:1, t:'icms'},
+  {g:'Comércio',  c:'4751-2/01', n:'Informática / Periféricos',    k:'informática periférico computador peça informátic', m:1, t:'icms'},
+  {g:'Comércio',  c:'4783-1/01', n:'Brinquedos / Artigos Infantis',k:'brinquedo infantil criança loja bebe', m:1, t:'icms'},
+  // Transporte
+  {g:'Transporte',c:'4923-0/01', n:'Taxista',                      k:'taxi táxi taxista dirigir carro', m:1, t:'iss'},
+  {g:'Transporte',c:'4923-0/01', n:'Motorista de Aplicativo (Uber/99)',k:'motorista app uber 99 aplicativo dirigir passageiro', m:1, t:'iss'},
+  {g:'Transporte',c:'4923-0/01', n:'Mototaxista / Motoboy',        k:'mototaxi mototaxista motoboy moto entrega', m:1, t:'iss'},
+  {g:'Transporte',c:'4930-2/02', n:'Transportador de Carga / Frete',k:'frete carga transportador caminhão carreta', m:1, t:'icms'},
+  {g:'Transporte',c:'4923-0/02', n:'Motorista de Van Escolar',     k:'escolar transporte escolar van escolar', m:1, t:'iss'},
+  {g:'Transporte',c:'5320-2/01', n:'Motoboy / Entregador',         k:'motoboy entregador delivery moto', m:1, t:'iss'},
+  // Tecnologia e Criação
+  {g:'Tecnologia',c:'9511-8/00', n:'Técnico(a) em Informática',    k:'técnico informática manutenção computador ti conserto pc', m:1, t:'iss'},
+  {g:'Tecnologia',c:'6201-5/00', n:'Desenvolvedor(a) de Software', k:'programador programadora desenvolvedora software app dev sistemas', m:1, t:'iss'},
+  {g:'Tecnologia',c:'6209-1/00', n:'Suporte Técnico em TI',        k:'suporte ti helpdesk tecnologia informação', m:1, t:'iss'},
+  {g:'Tecnologia',c:'9512-6/00', n:'Técnico(a) em Celular',        k:'celular conserto técnico celular eletrônico smartphone', m:1, t:'iss'},
+  {g:'Tecnologia',c:'7319-0/02', n:'Designer Gráfico(a)',          k:'design designer gráfico criação visual identidade visual', m:1, t:'iss'},
+  {g:'Tecnologia',c:'7410-2/02', n:'Fotógrafo(a)',                 k:'fotógrafo fotografia foto fotografo ensaio', m:1, t:'iss'},
+  {g:'Tecnologia',c:'7319-0/02', n:'Social Media / Marketing Digital',k:'social media content creator influencer marketing digital conteúdo', m:1, t:'iss'},
+  {g:'Tecnologia',c:'7490-1/04', n:'Videomaker / Editor de Vídeo', k:'videomaker editor vídeo edição video produção audiovisual', m:1, t:'iss'},
+  {g:'Tecnologia',c:'6201-5/00', n:'Web Designer / UX Designer',   k:'web design ux ui designer site', m:1, t:'iss'},
+  // Saúde e Bem-estar
+  {g:'Saúde',     c:'8650-0/01', n:'Técnico(a) de Enfermagem',     k:'técnico enfermagem auxiliar enfermagem tecnico enferm', m:1, t:'iss'},
+  {g:'Saúde',     c:'8650-0/02', n:'Fisioterapeuta',               k:'fisioterapia fisioterapeuta reabilitação cofito', m:1, t:'iss'},
+  {g:'Saúde',     c:'8650-0/05', n:'Fonoaudiólogo(a)',             k:'fonoaudiologia fonoaudiólogo voz fala gagueira', m:1, t:'iss'},
+  {g:'Saúde',     c:'9313-1/00', n:'Personal Trainer / Educador Físico',k:'personal trainer educador físico academia fitness treinamento corporal', m:1, t:'iss'},
+  {g:'Saúde',     c:'9602-5/02', n:'Massoterapeuta',               k:'massagem massagista massoterapia terapia corporal', m:1, t:'iss'},
+  {g:'Saúde',     c:'8690-9/99', n:'Terapeuta Holístico',          k:'terapeuta holístico quiropraxia reiki acupuntura terapia alternativa', m:1, t:'iss'},
+  {g:'Saúde',     c:'9319-1/99', n:'Instrutor(a) de Yoga / Pilates',k:'yoga pilates instrutor instructora aula bem-estar', m:1, t:'iss'},
+  // Educação
+  {g:'Educação',  c:'8599-6/99', n:'Professor(a) Particular',      k:'professor professora aula particular reforço ensino aulas', m:1, t:'iss'},
+  {g:'Educação',  c:'8599-6/05', n:'Instrutor(a) de Cursos',       k:'instrutor instrutora curso treinamento capacitação', m:1, t:'iss'},
+  {g:'Educação',  c:'8599-6/04', n:'Coach / Palestrante',          k:'coach coaching palestra palestrante mentoria', m:1, t:'iss'},
+  // Reparação
+  {g:'Reparação', c:'9529-1/02', n:'Chaveiro',                     k:'chaveiro chave fechadura copia chave', m:1, t:'iss'},
+  {g:'Reparação', c:'9529-1/01', n:'Sapateiro',                    k:'sapateiro calçado conserto sapato borracha', m:1, t:'iss'},
+  {g:'Reparação', c:'9521-5/00', n:'Conserto de Eletrodomésticos', k:'eletrodoméstico geladeira máquina lavar conserto fogão', m:1, t:'iss'},
+  {g:'Reparação', c:'9529-1/04', n:'Bicicletaria',                 k:'bicicleta bike bicicletaria conserto ciclismo', m:1, t:'iss'},
+  {g:'Reparação', c:'9521-5/00', n:'Conserto de TV / Eletrônicos', k:'eletrônico tv som conserto televisão reparo', m:1, t:'iss'},
+  {g:'Reparação', c:'9529-1/05', n:'Marceneiro / Reparação de Móveis',k:'móvel conserto marceneiro reparo mó', m:1, t:'iss'},
+  // Serviços pessoais e domésticos
+  {g:'Serviços',  c:'8121-4/00', n:'Diarista / Faxineira',         k:'diarista faxina limpeza doméstica housekeeping', m:1, t:'iss'},
+  {g:'Serviços',  c:'9601-7/01', n:'Lavanderia / Passadeira',      k:'lavanderia roupa passa roupa lavagem', m:1, t:'iss'},
+  {g:'Serviços',  c:'9609-2/08', n:'Tosador(a) / Banho e Tosa',    k:'pet cachorro gato animal tosador petshop banho tosa', m:1, t:'iss'},
+  {g:'Serviços',  c:'1412-6/01', n:'Costureiro(a) / Modista',      k:'costureiro costureira modista costura ajuste conserto roupa', m:1, t:'iss'},
+  {g:'Serviços',  c:'8129-0/00', n:'Limpeza de Piscinas',          k:'piscina limpeza piscina tratamento piscina', m:1, t:'iss'},
+  {g:'Serviços',  c:'7490-1/04', n:'Assistente Administrativo',    k:'assistente administrativo recepcionista secretária', m:1, t:'iss'},
+  {g:'Serviços',  c:'8121-4/00', n:'Zelador(a) / Porteiro(a)',     k:'zelador porteiro portaria condomínio', m:1, t:'iss'},
+  {g:'Serviços',  c:'7319-0/99', n:'Digitador(a)',                  k:'digitador digitadora digitação', m:1, t:'iss'},
+  // Artesanato e confecção
+  {g:'Artesanato',c:'1412-6/01', n:'Bordadeira / Crochê / Tricô',  k:'bordado bordadeira crochê tricô artesanato têxtil', m:1, t:'icms'},
+  {g:'Artesanato',c:'4789-0/01', n:'Artesão em Cerâmica / Barro',  k:'cerâmica barro argila artesão artesã escultura', m:1, t:'icms'},
+  {g:'Artesanato',c:'4789-0/01', n:'Artesão em Madeira',           k:'madeira artesanato escultura entalhe', m:1, t:'icms'},
+  // ── ATIVIDADES IMPEDITIVAS ───────────────────────────────────────────────
+  {g:'Impeditiva',c:'7111-1/00', n:'Arquitetura e Urbanismo',      k:'arquiteto arquiteta arquitetura urbanismo cau projeto arquiteto', m:0, motivo:'Profissão regulamentada pelo CAU/BR (Lei 12.378/2010).'},
+  {g:'Impeditiva',c:'6920-6/01', n:'Contabilidade / Contador(a)',  k:'contabilidade contador contadora cfc ciências contábeis escrituração', m:0, motivo:'Profissão regulamentada pelo CFC (Decreto-Lei 9.295/1946).'},
+  {g:'Impeditiva',c:'6911-7/01', n:'Advocacia / Advogado(a)',      k:'advogado advogada advocacia direito oab jurídico procurador', m:0, motivo:'Profissão regulamentada pela OAB (Lei 8.906/1994).'},
+  {g:'Impeditiva',c:'8621-6/01', n:'Medicina / Médico(a)',         k:'médico médica medicina clínica médica cfm doutor', m:0, motivo:'Profissão regulamentada pelo CFM (Lei 3.268/1957).'},
+  {g:'Impeditiva',c:'8630-5/02', n:'Odontologia / Dentista',       k:'dentista odontologia odonto dente cfo tratamento dental', m:0, motivo:'Profissão regulamentada pelo CFO (Lei 4.324/1964).'},
+  {g:'Impeditiva',c:'7112-0/00', n:'Engenharia',                   k:'engenheiro engenheira engenharia crea civil estrutural mecânica', m:0, motivo:'Profissão regulamentada pelo CREA/CFT (Lei 5.194/1966).'},
+  {g:'Impeditiva',c:'6621-5/01', n:'Corretor(a) de Imóveis',       k:'corretor imóvel creci imobiliário corretor imóvel', m:0, motivo:'Profissão regulamentada pelo CRECI (Lei 6.530/1978).'},
+  {g:'Impeditiva',c:'6622-3/00', n:'Corretor(a) de Seguros',       k:'corretor seguro seguros susep agente seguros', m:0, motivo:'Profissão regulamentada pela SUSEP (Decreto-Lei 73/1966).'},
+  {g:'Impeditiva',c:'8640-2/04', n:'Farmacêutico(a)',              k:'farmacêutico farmácia farmacêutica cff farmacologia', m:0, motivo:'Profissão regulamentada pelo CFF (Lei 3.820/1960).'},
+  {g:'Impeditiva',c:'8650-0/03', n:'Nutricionista',                k:'nutricionista nutrição cfn alimentação', m:0, motivo:'Profissão regulamentada pelo CFN (Lei 6.583/1978).'},
+  {g:'Impeditiva',c:'8650-0/06', n:'Psicólogo(a)',                 k:'psicólogo psicóloga psicologia psi cfp psicoterapia', m:0, motivo:'Profissão regulamentada pelo CFP (Lei 4.119/1962).'},
+  {g:'Impeditiva',c:'7500-1/00', n:'Médico Veterinário(a)',        k:'veterinário veterinária vet cfmv pet clínica animal', m:0, motivo:'Profissão regulamentada pelo CFMV (Lei 5.517/1968).'},
+  {g:'Impeditiva',c:'6491-3/00', n:'Serviços Financeiros / Crédito',k:'financeira fintech banco crédito empréstimo financiamento', m:0, motivo:'Atividades de intermediação financeira são vedadas ao MEI.'},
+  {g:'Impeditiva',c:'6811-1/00', n:'Incorporação Imobiliária',     k:'incorporação imobiliária incorporadora construtora', m:0, motivo:'Incorporação imobiliária é vedada ao MEI.'},
+];
+
+/* ─── Constants ─────────────────────────────────────────────────────────────── */
+const C = {
+  salMin:   1621,
+  inssAut:  0.20,
+  inssProL: 0.11,
+  proLR:    0.28,
+  issAnual: 1000,
+  contabPF: 180,
+  honME:    347,
+  isencao:  5000,
+  meiLim:   6750,
+  dasMei:   { iss: 86.05, icms: 82.05, ambos: 87.05 },
+};
+const INSS_PF = C.salMin * C.inssAut; // 324.20
+
+/* ─── State ──────────────────────────────────────────────────────────────────── */
+let selectedActivity = null;
+let focusedIdx = -1;
+let filteredResults = [];
+
+/* ─── Formatting ─────────────────────────────────────────────────────────────── */
+function parseFmt(s) {
+  return Math.max(0, parseFloat(String(s).replace(/\./g,'').replace(',','.')) || 0);
+}
+function fmtInt(v) {
+  return Math.round(v).toLocaleString('pt-BR');
+}
+const BRL = v => 'R$ ' + Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const PCT = v => (v*100).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1}) + '%';
+
+/* ─── Tax functions ─────────────────────────────────────────────────────────── */
+function irrf(base) {
+  if (base <= 0 || base <= C.isencao) return 0;
+  if (base <= 2826.65) return Math.max(0, base * 0.075  - 182.16);
+  if (base <= 3751.05) return Math.max(0, base * 0.15   - 394.16);
+  if (base <= 4664.68) return Math.max(0, base * 0.225  - 675.49);
+  return Math.max(0, base * 0.275 - 908.73);
+}
+function dasSimples(fat) {
+  const rbt = fat * 12;
+  if (rbt <= 180000) return fat * 0.06;
+  const [al, pd] = rbt <= 360000  ? [0.112, 9360]
+                 : rbt <= 720000  ? [0.135, 17640]
+                 : rbt <= 1800000 ? [0.160, 35640]
+                 : rbt <= 3600000 ? [0.210, 125640]
+                 :                  [0.330, 648000];
+  return fat * ((rbt * al - pd) / rbt);
+}
+function dasRate(fat) {
+  const rbt = fat * 12;
+  if (rbt <= 180000) return 0.06;
+  const [al, pd] = rbt <= 360000  ? [0.112, 9360]
+                 : rbt <= 720000  ? [0.135, 17640]
+                 : rbt <= 1800000 ? [0.160, 35640]
+                 : rbt <= 3600000 ? [0.210, 125640]
+                 :                  [0.330, 648000];
+  return (rbt * al - pd) / rbt;
+}
+
+/* ─── Monogram ───────────────────────────────────────────────────────────────── */
+function updateMonogram() {
+  const name = document.getElementById('client-name').value.trim();
+  const words = name.split(/\s+/).filter(Boolean);
+  let mono = '?';
+  if (words.length >= 2) mono = words[0][0].toUpperCase() + words[1][0].toUpperCase();
+  else if (words.length === 1) mono = words[0].slice(0, 2).toUpperCase();
+  document.getElementById('mono').textContent = mono;
+}
+
+/* ─── Activity search ────────────────────────────────────────────────────────── */
+function normalize(s) {
+  return s.toLowerCase()
+    .normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/[^a-z0-9\s\/\-]/g,' ');
+}
+
+function onSearch(q) {
+  const qn = normalize(q);
+  const resultsEl = document.getElementById('act-results');
+  document.getElementById('act-clear').style.display = q ? 'block' : 'none';
+  focusedIdx = -1;
+
+  if (!qn || qn.length < 1) {
+    resultsEl.classList.remove('open');
+    return;
+  }
+  // Filter: match CNAE code or name or keywords
+  const qparts = qn.split(/\s+/).filter(Boolean);
+  filteredResults = DB.filter(a => {
+    const haystack = normalize(a.c + ' ' + a.n + ' ' + a.k + ' ' + a.g);
+    return qparts.every(p => haystack.includes(p));
+  }).slice(0, 12);
+
+  if (!filteredResults.length) {
+    resultsEl.innerHTML = '<div class="activity-empty">Nenhuma atividade encontrada. Tente outros termos.</div>';
+  } else {
+    resultsEl.innerHTML = filteredResults.map((a, i) => `
+      <div class="activity-result${a.m ? '' : ' is-vedada'}" data-i="${i}" onmousedown="selectActivity(${i})">
+        <span class="ar-cnae">${a.c}</span>
+        <span class="ar-nome">${a.n}</span>
+        <span class="ar-grp">${a.g}</span>
+        <span class="ar-badge ${a.m ? 'ok' : 'vedada'}">${a.m ? '✓ MEI' : '✗ Vedada'}</span>
+      </div>
+    `).join('');
+  }
+  resultsEl.classList.add('open');
+}
+
+function onSearchKey(e) {
+  const res = document.getElementById('act-results');
+  const items = res.querySelectorAll('.activity-result');
+  if (e.key === 'ArrowDown') {
+    e.preventDefault();
+    focusedIdx = Math.min(focusedIdx + 1, items.length - 1);
+    items.forEach((el, i) => el.classList.toggle('focused', i === focusedIdx));
+  } else if (e.key === 'ArrowUp') {
+    e.preventDefault();
+    focusedIdx = Math.max(focusedIdx - 1, 0);
+    items.forEach((el, i) => el.classList.toggle('focused', i === focusedIdx));
+  } else if (e.key === 'Enter' && focusedIdx >= 0) {
+    e.preventDefault();
+    selectActivity(focusedIdx);
+  } else if (e.key === 'Escape') {
+    closeResults();
+  }
+}
+
+function selectActivity(idx) {
+  const a = filteredResults[idx];
+  if (!a) return;
+  selectedActivity = a;
+  document.getElementById('act-search').value = a.n + ' — ' + a.c;
+  document.getElementById('act-clear').style.display = 'block';
+  closeResults();
+  renderSelectedActivity();
+  update();
+}
+
+function clearActivity() {
+  selectedActivity = null;
+  document.getElementById('act-search').value = '';
+  document.getElementById('act-clear').style.display = 'none';
+  closeResults();
+  renderSelectedActivity();
+  update();
+}
+
+function closeResults() {
+  document.getElementById('act-results').classList.remove('open');
+  focusedIdx = -1;
+}
+
+function renderSelectedActivity() {
+  const el = document.getElementById('act-selected');
+  const icon = el.querySelector('.as-icon');
+  const label = el.querySelector('.as-label');
+  const nome = document.getElementById('as-nome');
+  const meta = document.getElementById('as-meta');
+  const motivo = document.getElementById('as-motivo');
+  const sub = document.getElementById('header-activity-sub');
+
+  if (!selectedActivity) {
+    el.className = 'activity-selected is-none';
+    icon.className = 'as-icon none';
+    icon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>';
+    label.textContent = 'Nenhuma atividade selecionada';
+    nome.textContent = 'Busque pelo nome da profissão ou pelo código CNAE.';
+    nome.style.color = 'var(--text-muted)';
+    nome.style.fontWeight = '400';
+    meta.textContent = '';
+    motivo.style.display = 'none';
+    sub.textContent = 'Selecione a atividade abaixo';
+    return;
+  }
+  const a = selectedActivity;
+  if (a.m) {
+    el.className = 'activity-selected is-ok';
+    icon.className = 'as-icon ok';
+    icon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>';
+    label.textContent = 'Atividade permitida no MEI';
+  } else {
+    el.className = 'activity-selected is-vedada';
+    icon.className = 'as-icon vedada';
+    icon.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>';
+    label.textContent = 'Atividade vedada ao MEI';
+  }
+  nome.textContent = a.n;
+  nome.style.color = '';
+  nome.style.fontWeight = '';
+  meta.textContent = 'CNAE ' + a.c + ' · ' + a.g;
+  if (!a.m && a.motivo) {
+    motivo.textContent = a.motivo;
+    motivo.style.display = 'block';
+  } else {
+    motivo.style.display = 'none';
+  }
+  sub.textContent = a.n;
+}
+
+/* ─── MEI card rendering ─────────────────────────────────────────────────────── */
+function renderMeiCard(fat) {
+  const noneEl = document.getElementById('mei-none');
+  const okEl   = document.getElementById('mei-ok');
+  const vedEl  = document.getElementById('mei-vedada');
+
+  if (!selectedActivity) {
+    noneEl.style.display = '';
+    okEl.style.display = 'none';
+    vedEl.style.display = 'none';
+    document.getElementById('pt-mei-row').style.display = 'none';
+    return null;
+  }
+  if (!selectedActivity.m) {
+    // Vedada
+    noneEl.style.display = 'none';
+    okEl.style.display = 'none';
+    vedEl.style.display = '';
+    document.getElementById('mei-vedada-motivo').textContent = selectedActivity.motivo || 'Esta atividade não é permitida no MEI.';
+    document.getElementById('pt-mei-row').style.display = 'none';
+    return null;
+  }
+  // Permitted
+  noneEl.style.display = 'none';
+  okEl.style.display = '';
+  vedEl.style.display = 'none';
+  const dasVal = C.dasMei[selectedActivity.t] || C.dasMei.iss;
+  document.getElementById('mei-das-val').textContent = BRL(dasVal);
+  document.getElementById('mei-total').textContent = BRL(dasVal);
+  // Limit warning
+  const limitWarn = document.getElementById('mei-limit-warn');
+  if (fat > C.meiLim) {
+    limitWarn.style.display = '';
+  } else {
+    limitWarn.style.display = 'none';
+  }
+  // Obs
+  document.getElementById('mei-obs-ativ').innerHTML =
+    '<strong>Atividade permitida:</strong> ' + selectedActivity.n +
+    ' (CNAE ' + selectedActivity.c + ') está habilitada no MEI.';
+  // Table row
+  const meiRow = document.getElementById('pt-mei-row');
+  meiRow.style.display = '';
+  document.getElementById('pt-mei-mo').textContent = BRL(dasVal);
+  document.getElementById('pt-mei-yr').textContent = BRL(dasVal * 12);
+  return dasVal;
+}
+
+/* ─── Main update ────────────────────────────────────────────────────────────── */
+function update() {
+  const fat  = parseFmt(document.getElementById('fat').value);
+  const desp = parseFmt(document.getElementById('desp').value);
+
+  // PF
+  const pf_base  = Math.max(0, fat - desp);
+  const pf_irrf  = irrf(pf_base);
+  const pf_total = INSS_PF + C.issAnual / 12 + pf_irrf + C.contabPF;
+
+  // ME Simples — pró-labore com piso no salário mínimo
+  const me_pro_raw = fat * C.proLR;
+  const me_pro     = Math.max(me_pro_raw, C.salMin);
+  const isFloored  = me_pro > me_pro_raw;
+  const me_inss    = me_pro * C.inssProL;
+  const me_base    = me_pro - me_inss;
+  const me_irrf    = irrf(me_base);
+  const me_das     = dasSimples(fat);
+  const me_rate    = dasRate(fat);
+  const me_total   = me_inss + me_irrf + me_das + C.honME;
+
+  // Sync fat input
+  if (document.activeElement !== document.getElementById('fat')) {
+    document.getElementById('fat').value = fmtInt(fat);
+  }
+  document.getElementById('fat-sl').value = Math.min(fat, 50000);
+
+  // PF card
+  document.getElementById('pf-fat').textContent   = BRL(fat);
+  document.getElementById('pf-desp').textContent  = '(' + BRL(desp) + ')';
+  document.getElementById('pf-base').textContent  = BRL(pf_base);
+  document.getElementById('pf-inss').textContent  = BRL(INSS_PF);
+  document.getElementById('pf-irrf').textContent  = BRL(pf_irrf);
+  document.getElementById('pf-total').textContent = BRL(pf_total);
+
+  // ME card
+  document.getElementById('me-fat').textContent   = BRL(fat);
+  document.getElementById('me-pro').textContent   = BRL(me_pro);
+  document.getElementById('me-pro-note').textContent = isFloored ? '(mínimo sal. mín.)' : '(28%)';
+  document.getElementById('me-base').textContent  = BRL(me_base);
+  document.getElementById('me-inss').textContent  = BRL(me_inss);
+  document.getElementById('me-irrf').textContent  = BRL(me_irrf);
+  document.getElementById('me-das').textContent   = BRL(me_das);
+  document.getElementById('me-pct').textContent   = '(' + PCT(me_rate) + ')';
+  document.getElementById('me-total').textContent = BRL(me_total);
+
+  // MEI card
+  const meiTotal = renderMeiCard(fat);
+
+  // Hero + table
+  const saving = pf_total - me_total;
+  const hero = document.getElementById('hero');
+  const heroInner = document.getElementById('hero-inner');
+  hero.className = saving >= 0 ? 'hero hero--save section-gap' : 'hero hero--pf section-gap';
+  if (saving >= 0) {
+    document.getElementById('hero-tag').textContent = 'Abrir CNPJ compensa';
+    document.getElementById('hero-hl').textContent = 'Com uma Microempresa, você economiza todo mês';
+  } else {
+    document.getElementById('hero-tag').textContent = 'Autônomo(a) é mais vantajoso';
+    document.getElementById('hero-hl').textContent = 'Neste cenário, o carnê-leão é a opção mais econômica';
+  }
+  document.getElementById('h-mo').textContent = BRL(Math.abs(saving));
+  document.getElementById('h-yr').textContent = BRL(Math.abs(saving) * 12);
+  document.getElementById('hero-cap').textContent =
+    saving >= 0
+      ? 'Comparando Pessoa Física vs. Microempresa Simples Nacional, com os dados informados.'
+      : 'A Microempresa é mais cara neste nível de faturamento.';
+
+  // Projection table
+  document.getElementById('pt-pf-mo').textContent = BRL(pf_total);
+  document.getElementById('pt-pf-yr').textContent = BRL(pf_total * 12);
+  document.getElementById('pt-me-mo').textContent = BRL(me_total);
+  document.getElementById('pt-me-yr').textContent = BRL(me_total * 12);
+  const diff = pf_total - me_total;
+  const diffEl = document.getElementById('pt-diff');
+  diffEl.textContent = diff >= 0 ? '− ' + BRL(diff * 12) + '/ano' : '+ ' + BRL(Math.abs(diff) * 12) + '/ano (mais caro)';
+  diffEl.className = diff >= 0 ? 'd-pos' : 'd-neg';
+
+  // MEI row in table
+  if (meiTotal !== null) {
+    const meiDiff = pf_total - meiTotal;
+    const meiDiffEl = document.getElementById('pt-mei-diff');
+    meiDiffEl.textContent = meiDiff >= 0 ? '− ' + BRL(meiDiff * 12) + '/ano' : '+ ' + BRL(Math.abs(meiDiff) * 12) + '/ano';
+    meiDiffEl.className = meiDiff >= 0 ? 'd-pos' : 'd-neg';
+  }
+}
+
+/* ─── Accordion ─────────────────────────────────────────────────────────────── */
+function toggleAcc() {
+  const btn = document.getElementById('acc-btn');
+  const body = document.getElementById('acc-body');
+  const open = btn.getAttribute('aria-expanded') === 'true';
+  btn.setAttribute('aria-expanded', !open);
+  body.classList.toggle('open', !open);
+}
+
+/* ─── Event listeners ────────────────────────────────────────────────────────── */
+document.getElementById('fat').addEventListener('input', function() {
+  const v = parseFmt(this.value);
+  document.getElementById('fat-sl').value = Math.min(v, 50000);
+  update();
+});
+document.getElementById('fat').addEventListener('change', function() {
+  this.value = fmtInt(parseFmt(this.value));
+  update();
+});
+document.getElementById('fat-sl').addEventListener('input', function() {
+  const v = parseInt(this.value);
+  document.getElementById('fat').value = fmtInt(v);
+  update();
+});
+document.getElementById('desp').addEventListener('input', function() {
+  update();
+});
+document.getElementById('desp').addEventListener('change', function() {
+  this.value = fmtInt(parseFmt(this.value));
+  update();
+});
+
+// Close results on outside click
+document.addEventListener('mousedown', function(e) {
+  if (!e.target.closest('.activity-search-wrap')) closeResults();
+});
+
+// Init
+update();
+</script>
